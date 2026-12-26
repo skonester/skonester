@@ -27,7 +27,7 @@ cards:
     title: GitHub activity
     ring: percent
   languages:
-    title: Languages in my contributions
+    title: Languages across my repositories
     count: 6
     # Show the top six languages, normalized to 100%, without an Other group.
     other: false

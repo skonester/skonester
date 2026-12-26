@@ -154,7 +154,7 @@ export async function collect(client: Client, config: Config, log: (msg: string)
   for (let after: string | null = null; ; ) {
     const res: { user: { repositories: { pageInfo: PageInfo; nodes: RawRepo[] } } } = await client.query(
       `query($login: String!, $after: String) { user(login: $login) {
-        repositories(first: 100, after: $after, ownerAffiliations: OWNER) { pageInfo { hasNextPage endCursor } nodes { ${REPO_FIELDS} } } } }`,
+        repositories(first: 100, after: $after, ownerAffiliations: OWNER) { pageInfo { hasNextPage endCursor } nodes { ${REPO_FIELDS} ${LANGUAGES} } } } }`,
       { login, after },
     );
     ownedRepos.push(...res.user.repositories.nodes.map(remember));

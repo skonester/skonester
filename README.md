@@ -18,7 +18,7 @@
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/skonester/skonester/refs/heads/main/stats/languages-dark.svg">
-    <img src="https://raw.githubusercontent.com/skonester/skonester/refs/heads/main/stats/languages-light.svg" width="400" alt="Languages used across my GitHub contributions">
+    <img src="https://raw.githubusercontent.com/skonester/skonester/refs/heads/main/stats/languages-light.svg" width="400" alt="Languages across my repositories">
   </picture>
 </p>
 

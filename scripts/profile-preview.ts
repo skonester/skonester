@@ -12,7 +12,7 @@ const config = loadConfig('cool-readme.yml');
 const output = 'stats';
 const titles = {
   summary: 'GitHub activity',
-  languages: 'Languages in my contributions',
+  languages: 'Languages across my repositories',
   weekly: 'When I code',
   streaks: 'Streaks',
   contributions: 'Notable contributions',

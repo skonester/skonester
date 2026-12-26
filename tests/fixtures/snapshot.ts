@@ -61,7 +61,11 @@ export function fixture(): Snapshot {
         stars: 3,
         languages: [{ name: 'Rust', color: '#dea584', size: 5000 }],
       }),
-      'octo/fork': repo('octo/fork', { isFork: true, stars: 50 }),
+      'octo/fork': repo('octo/fork', {
+        isFork: true,
+        stars: 50,
+        languages: [{ name: 'TypeScript', color: '#3178c6', size: 1000 }],
+      }),
       'acme/platform': repo('acme/platform', {
         ownerIsOrg: true,
         isPrivate: true,

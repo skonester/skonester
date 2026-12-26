@@ -50,18 +50,20 @@ describe('summary', () => {
 describe('languages', () => {
   const shares = (m: ReturnType<typeof compute>) => Object.fromEntries(m.languages.map((l) => [l.name, Math.round(l.percent * 10) / 10]));
 
-  it('weights each repo by your commits there', () => {
-    expect(shares(compute(fixture(), config()))).toEqual({ Ruby: 34.3, C: 25.7, Batchfile: 22.9, Rust: 14.3, Python: 2.9 });
+  it('aggregates GitHub language byte counts across owned repos, including repos without commits', () => {
+    const s = fixture();
+    s.repos['big/project'].languages = [{ name: 'ExternalOnly', color: null, size: 100000 }];
+    expect(shares(compute(s, config()))).toEqual({ C: 56.3, Rust: 31.3, Python: 6.3, TypeScript: 6.3 });
   });
 
   it('drops an excluded language, without handing its share to the repo\'s other languages', () => {
-    const m = compute(fixture(), config((c) => (c.cards.languages.hide = ['batchfile'])));
-    expect(shares(m)).toEqual({ Ruby: 44.4, C: 33.3, Rust: 18.5, Python: 3.7 });
+    const m = compute(fixture(), config((c) => (c.cards.languages.hide = ['Rust'])));
+    expect(shares(m)).toEqual({ C: 81.8, Python: 9.1, TypeScript: 9.1 });
   });
 
   it('applies repo weights, where 0 leaves a repo out', () => {
-    const m = compute(fixture(), config((c) => (c.cards.languages.repos = { 'acme/platform': 0, game: 2 })));
-    expect(shares(m)).toEqual({ C: 72, Rust: 20, Python: 8 });
+    const m = compute(fixture(), config((c) => (c.cards.languages.repos = { 'octo/secret': 0, fork: 2 })));
+    expect(shares(m)).toEqual({ C: 75, TypeScript: 16.7, Python: 8.3 });
   });
 
   it('excludes repos, by short name for your own', () => {
@@ -69,14 +71,24 @@ describe('languages', () => {
     expect(m.languages.map((l) => l.name)).not.toContain('Rust');
   });
 
+  it('leaves private owned repos out when private contributions are disabled', () => {
+    const m = compute(fixture(), config((c) => (c.count.private = false)));
+    expect(shares(m)).toEqual({ C: 81.8, Python: 9.1, TypeScript: 9.1 });
+  });
+
+  it('warns when a language repo weight targets a repository you do not own', () => {
+    const m = compute(fixture(), config((c) => (c.cards.languages.repos = { 'big/project': 2 })));
+    expect(m.notes).toContain('cards.languages.repos: "big/project" is not a repository you own');
+  });
+
   it('shares 100% between the languages shown when Other is off', () => {
     const m = compute(fixture(), config((c) => { c.cards.languages.count = 2; c.cards.languages.other = false; }));
-    expect(shares(m)).toEqual({ Ruby: 57.1, C: 42.9 });
+    expect(shares(m)).toEqual({ C: 64.3, Rust: 35.7 });
   });
 
   it('folds the rest into Other', () => {
     const m = compute(fixture(), config((c) => (c.cards.languages.count = 2)));
-    expect(shares(m)).toEqual({ Ruby: 34.3, C: 25.7, Other: 40 });
+    expect(shares(m)).toEqual({ C: 56.3, Rust: 31.3, Other: 12.5 });
     expect(m.languages.at(-1)!.color).toBeNull();
   });
 });

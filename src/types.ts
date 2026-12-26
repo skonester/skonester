@@ -15,7 +15,7 @@ export interface Repo {
   isPrivate: boolean;
   isFork: boolean;
   stars: number;
-  /** Only filled for repos you committed to. */
+  /** Filled for owned repositories and repositories with commit contributions. */
   languages: Language[];
 }
 

@@ -145,33 +145,29 @@ export function compute(snapshot: Snapshot, config: Config): Model {
     },
   };
 
-  // Languages: each repo's language mix, weighted by your commits there (all time).
+  // Languages: GitHub's language byte counts summed across owned repositories.
   const lc = config.cards.languages;
   const excludedLangs = new Set(lc.hide.map((l) => l.toLowerCase()));
   const weights = new Map<string, number>(); // 0 leaves a repo out
   for (const [ref, w] of Object.entries(lc.repos)) weights.set(repoKey(ref, login), w);
-  known(Object.keys(lc.repos), 'cards.languages.repos');
-
-  const commitsByRepo = new Map<string, number>();
-  for (const w of snapshot.allTime) {
-    for (const [key, c] of Object.entries(w.byRepo)) {
-      if (c.commits) commitsByRepo.set(key, (commitsByRepo.get(key) ?? 0) + c.commits);
+  const ownedRepos = new Set(snapshot.ownedRepos);
+  for (const key of weights.keys()) {
+    if (!snapshot.repos[key] || !ownedRepos.has(key)) {
+      notes.push(`cards.languages.repos: "${key}" is not a repository you own`);
     }
   }
 
   const scores = new Map<string, { color: string | null; score: number }>();
-  for (const [key, commits] of commitsByRepo) {
+  for (const key of ownedRepos) {
     if (!included(key)) continue;
     const weight = weights.get(key) ?? 1;
     if (weight === 0) continue;
-    // An excluded language's share of the repo is dropped, not handed to the repo's other languages.
-    const langs = snapshot.repos[key].languages;
-    const size = langs.reduce((s, l) => s + l.size, 0);
-    if (!size) continue;
-    for (const l of langs) {
+    const repo = snapshot.repos[key];
+    if (!repo) continue;
+    for (const l of repo.languages) {
       if (excludedLangs.has(l.name.toLowerCase())) continue;
       const entry = scores.get(l.name) ?? { color: l.color, score: 0 };
-      entry.score += (commits * weight * l.size) / size;
+      entry.score += weight * l.size;
       scores.set(l.name, entry);
     }
   }
