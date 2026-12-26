@@ -22,7 +22,7 @@
 <rect x="0.5" y="0.5" width="399" height="194" rx="6" fill="none" stroke="#3d444d"/>
 <text x="20" y="28" class="col">LANGUAGES ACROSS MY REPOSITORIES</text>
 <mask id="bar"><rect class="grow" x="20" y="48" width="360" height="10" rx="5" fill="#fff"/></mask>
-<g mask="url(#bar)"><rect x="20.00" y="48" width="162.41" height="10" fill="#f34b7d"/><rect x="184.41" y="48" width="59.98" height="10" fill="#6e7681"/><rect x="246.39" y="48" width="45.86" height="10" fill="#e34c26"/><rect x="294.25" y="48" width="29.05" height="10" fill="#555555"/><rect x="325.30" y="48" width="26.43" height="10" fill="#A97BFF"/><rect x="353.73" y="48" width="26.27" height="10" fill="#3178c6"/></g>
+<g mask="url(#bar)"><rect x="20.00" y="48" width="162.41" height="10" fill="#f34b7d"/><rect x="184.41" y="48" width="59.98" height="10" fill="#6e7681"/><rect x="246.39" y="48" width="45.86" height="10" fill="#e34c26"/><rect x="294.25" y="48" width="29.05" height="10" fill="#555555"/><rect x="325.30" y="48" width="26.43" height="10" fill="#A97BFF"/><rect x="353.72" y="48" width="26.28" height="10" fill="#3178c6"/></g>
 <g transform="translate(20 84)"><g class="fade" style="animation-delay: 200ms"><circle cx="5" cy="6" r="5" fill="#f34b7d"/><text x="16" y="11" class="label">C++ <tspan class="secondary">46.4%</tspan></text></g></g>
 <g transform="translate(200 84)"><g class="fade" style="animation-delay: 270ms"><circle cx="5" cy="6" r="5" fill="#6e7681"/><text x="16" y="11" class="label">Rich Text For… <tspan class="secondary">17.1%</tspan></text></g></g>
 <g transform="translate(20 116)"><g class="fade" style="animation-delay: 340ms"><circle cx="5" cy="6" r="5" fill="#e34c26"/><text x="16" y="11" class="label">HTML <tspan class="secondary">13.1%</tspan></text></g></g>
